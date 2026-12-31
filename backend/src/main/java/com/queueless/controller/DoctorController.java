@@ -14,6 +14,9 @@ import com.queueless.service.DoctorService;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -42,8 +45,10 @@ public class DoctorController {
     }
 
     @GetMapping
-    public ResponseEntity<List<DoctorResponse>> listDoctors() {
-        return ResponseEntity.ok(doctorService.listPublicDoctors());
+    public ResponseEntity<Page<DoctorResponse>> listDoctors(
+            @PageableDefault(size = 20) Pageable pageable
+    ) {
+        return ResponseEntity.ok(doctorService.listPublicDoctors(pageable));
     }
 
     @GetMapping("/{id}")

@@ -12,7 +12,7 @@ export default function DoctorListPage() {
     setError('');
     try {
       const res = await api.get('/api/doctors');
-      setDoctors(res.data);
+      setDoctors(res.data.content || []);
     } catch (err) {
       setError(extractErrorMessage(err));
     } finally {

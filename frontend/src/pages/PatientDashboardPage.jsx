@@ -15,10 +15,10 @@ export default function PatientDashboardPage() {
     setError('');
     try {
       const [docRes, apptRes] = await Promise.all([
-        api.get('/api/doctors'),
+        api.get('/api/doctors?size=4'),
         api.get('/api/appointments/my?size=10'),
       ]);
-      setDoctors(docRes.data);
+      setDoctors(docRes.data.content || []);
       setAppointments(apptRes.data.content || []);
     } catch (err) {
       setError(extractErrorMessage(err));

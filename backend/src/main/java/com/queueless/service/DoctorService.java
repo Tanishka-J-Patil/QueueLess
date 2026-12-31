@@ -28,6 +28,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -63,10 +65,9 @@ public class DoctorService {
     }
 
     @Transactional(readOnly = true)
-    public List<DoctorResponse> listPublicDoctors() {
-        return doctorRepository.findByActiveTrueOrderByIdAsc().stream()
-                .map(DoctorResponse::from)
-                .toList();
+    public Page<DoctorResponse> listPublicDoctors(Pageable pageable) {
+        return doctorRepository.findByActiveTrueOrderByIdAsc(pageable)
+                .map(DoctorResponse::from);
     }
 
     @Transactional(readOnly = true)

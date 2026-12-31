@@ -23,6 +23,8 @@ frontend/dist/
 node_modules/
 dist/
 *.local
+frontend/test-results/
+frontend/playwright-report/
 
 # IDE & OS
 .idea/

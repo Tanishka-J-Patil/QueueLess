@@ -32,7 +32,7 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` (supports JWT Bearer auth vi
 
 ## Setup & Environment Variables
 1. Prerequisites: JDK 21 (`JAVA_HOME`), Node.js LTS, MySQL 8 running on `localhost:3306`, Git.
-2. Copy `.env.example` to `.env` in the repo root and set `DB_PASSWORD`, `TEST_DB_PASSWORD`, `JWT_SECRET` (32+ bytes), `ADMIN_EMAIL`, and `ADMIN_PASSWORD`.
+2. Copy `.env.example` to `.env` in the repo root and set `DB_PASSWORD`, `TEST_DB_PASSWORD`, `JWT_SECRET` (32+ bytes), `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. Use a unique random secret; the application refuses startup when the configured JWT secret is shorter than 32 bytes.
 3. Copy `frontend/.env.example` to `frontend/.env` (`VITE_API_BASE_URL=http://localhost:8080`).
 4. Create databases in MySQL:
    ```sql
@@ -44,6 +44,8 @@ Swagger UI: `http://localhost:8080/swagger-ui.html` (supports JWT Bearer auth vi
 - **Backend:** from `backend/`, run `.\mvnw.cmd spring-boot:run` (Windows) or `./mvnw spring-boot:run` (macOS/Linux).
 - **Frontend:** from `frontend/`, run `npm install` then `npm run dev` (`http://localhost:5173`).
 - **Tests:** from `backend/`, run `.\mvnw.cmd verify` (uses `queueless_test`).
+- **Frontend tests:** from `frontend/`, run `npm test`.
+- **Browser E2E:** from `frontend/`, run `npx playwright install chromium` once, then `npm run test:e2e` while the backend is running.
 
 ## Demo Accounts (`dev` profile only)
 `DevDataSeeder` seeds demo data automatically on startup when `dev` profile is active:
